@@ -1,0 +1,13 @@
+[project]
+name = "my-pe-gpt"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "llama-index>=0.14.12",
+    "llama-index-llms-dashscope>=0.5.1",
+    "llama-index-llms-deepseek>=0.2.2",
+    "streamlit>=1.52.2",
+    "torch>=2.9.1",
+]
