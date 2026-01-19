@@ -48,7 +48,6 @@ def conversation_agent(model):
 
     if user_prompt := st.chat_input("Your request:"): 
         messages_history = get_msg_history()
-        printed_msg_history(messages_history)
         st.session_state.messages.append({"role": "user", "content": user_prompt})
         with st.chat_message("user"):
             st.markdown(user_prompt)
