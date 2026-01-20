@@ -8,7 +8,7 @@ from llama_index.vector_stores.chroma import ChromaVectorStore
 
 
 ## 参数
-doc_path = "/home/wudiudiu/project/my-pe-gpt/docs"
+doc_path = "/home/wudiudiu/project/my-pe-gpt/core/knowledge/kb"
 index_path = "/home/wudiudiu/project/my-pe-gpt/vecotor_data"
 
 ## 加载文档
@@ -37,9 +37,12 @@ vector_store = ChromaVectorStore(chroma_collection=chroma_collection)
 storage_context = StorageContext.from_defaults(vector_store=vector_store)
 index = VectorStoreIndex(nodes, storage_context=storage_context)
 
-chat_engine = index.as_chat_engine(
-        chat_mode="context",
-        similarity_top_k=3,
-    )
-response = chat_engine.chat("取能CT的磁芯采用的是什么材料？")
-print(response.response)
+# chat_engine = index.as_chat_engine(
+#         chat_mode="context",
+#         similarity_top_k=3,
+#     )
+# response = chat_engine.chat("取能CT的磁芯采用的是什么材料？")
+# print(response.response)
+query_engine = index.as_query_engine(streaming=True, similarity_top_k=3)
+response = query_engine.query("取能CT的磁芯采用的是什么材料？")
+print(response)

@@ -10,3 +10,7 @@ wheels/
 .venv
 models
 docs
+.vscode
+core/knowledge/kb
+storage
+vecotor_data
