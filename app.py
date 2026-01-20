@@ -24,7 +24,7 @@ with open('core/knowledge/prompts/router.txt', 'r') as file:
 with open('core/knowledge/prompts/Design_agent.txt', 'r') as file:
     design_prompt = file.read()
 ## 设置router
-api_key = "sk-8vNolXB1VbWvWKCp6aB1026791D344Aa8a377b31A77d7e1b"
+api_key = os.getenv("AIHUBMIX_API_KEY")
 api_url = "https://aihubmix.com/v1"
 router = OpenAI(model="qwen3-1.7b", api_key=api_key, api_base=api_url, system_prompt=router_prompt)
 # QA_model = OpenAI(model="qwen3-1.7b", api_key=api_key, api_base=api_url)
